@@ -2,18 +2,60 @@
 #include <stdlib.h>
 
 void help() {
-    printf("Usage: bitfuker --type --file-path --fx\n");
-    printf("Effects:\n");
-    printf("  --horizontal-line     Genera linee verticali con byte casuali\n");
-    printf("  --xor               Applica l'operazione XOR ai pixel\n");
-    printf("  --saturate          Overflow controllato con i valori dei pixel\n");
-    printf("  --bug               Non è un bug, è una feature!\n");
-    printf("  --nintendo-3ds      Effetto simile al 3D della N3DS\n");
-    printf("  --soft-ghost        Ghosting (soft)\n");
-    printf("  --hard-ghost        Ghosting (hard)\n");
-    printf("  --granuly           Applica un effetto granulare\n");
-    printf("  --blacknoise        Rumore nero\n");
-    printf("  --huge-distortion   Distorsione gigantesca");
-    printf("\n");
+    printf(
+        "Basic usage: bitfuker <type> <file-path> <fx>\n"
+        "Types:\n"
+        "  --img        bitfuker image mode\n"
+        "  --vid        bitfuker video mode\n"
+        "\n"
+        "\n"
+        "Paths:\n"
+        "  ./whatever.mp4\n"
+        "  /home/xyz/file.mkv\n"
+        "  http://x.x.x.x/video.mov\n"
+        "  https://x.x.x.x/video.mov\n"
+        "  udp://x.x.x.x:1234\n"
+        "  rtsp://x.x.x.x:1234/stream\n"
+        "  ... and all ffmpeg source input\n"
+        "\n"
+        "  [--- Every video source/protocol supported by ffmpeg is supported here! ---]\n"
+        "\n"
+        "\n"
+        "Effects:\n"
+        "  --horizontal-line   Genera linee orizzontali con byte casuali\n"
+        "  --xor               Applica l'operazione XOR ai pixel\n"
+        "  --saturate          Overflow controllato con i valori dei pixel\n"
+        "  --bug               Non è un bug, è una feature!\n"
+        "  --nintendo-3ds      Effetto simile al 3D della N3DS\n"
+        "  --soft-ghost        Ghosting (soft)\n"
+        "  --hard-ghost        Ghosting (hard)\n"
+        "  --granuly           Applica un effetto granulare\n"
+        "  --blacknoise        Rumore nero\n"
+        "  --huge-distortion   Distorsione gigantesca\n"
+        "  --CRT-glitch        Broken bending\n"
+        "  --nofx              Video originale (no effetti)\n"
+        "\n"
+        "\n"
+        "Examples:\n"
+        "  Applicare l'effetto di saturazione su 'pic.png':\n"
+        "  >> bitfuker --img pic.png --saturate\n"
+        "\n"
+        "  Applicare l'effetto di ghosting su 'clip.mkv':\n"
+        "  >> bitfuker --vid clip.mkv --hard-ghost\n"
+        "\n"
+        "  Applicare l'effetto di ghosting su 'clip.mkv' (custom resolution):\n"
+        "  clip.mkv sara' trasmessa in 4K@60FPS\n"
+        "  (formattazione di out: --out width height fps)\n"
+        "  >> bitfuker --vid clip.mkv --hard-ghost --out 3840 2160 60\n"
+        "\n"
+        "  Applicare l'effetto xor a una sorgente esterna:\n"
+        "  >> bitfuker --vid https://192.168.1.50/video.mp4 --hard-ghost\n"
+        "\n"
+        "\n"
+        "-----------------------------------------------------------------------------\n"
+        "|           BitFuker Github: https://github.com/Elektro-On-Github           |\n"
+        "| Creato con tanta voglia di fare hacking da ElektroWindows (aka SebyLanza) |\n"
+        "-----------------------------------------------------------------------------\n"
+    );
     exit(EXIT_SUCCESS);
 }
