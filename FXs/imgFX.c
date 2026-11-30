@@ -1,4 +1,6 @@
 #include <stdlib.h>
+#include <stdint.h>
+#include <math.h>
 
 void hline(unsigned char *framebuffer, int dimFB, int width) {
     int height = dimFB / (width * 3);
@@ -112,3 +114,11 @@ void CRTglitch(unsigned char *framebuffer, int dimFB, int width) {
 // questa func non fa un cazzo.
 // se non vuoi applicare effetti usala
 void nofx(unsigned char *framebuffer, int dimFB, int width) {}
+
+void underground_vhs(unsigned char *framebuffer, int dimFB, int width) {
+    int i;
+    int kounter = 1;
+    for (i = 0; i < (dimFB - (kounter + 1)); i=i+1) {
+        framebuffer[i+2] = framebuffer[i+3] + framebuffer[i+3];
+    }
+}

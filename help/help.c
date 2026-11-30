@@ -34,6 +34,7 @@ void help() {
         "  --huge-distortion   Distorsione gigantesca\n"
         "  --CRT-glitch        Broken bending\n"
         "  --nofx              Video originale (no effetti)\n"
+        "  --strange-fx        Effetto strano (leggero)"
         "\n"
         "\n"
         "Examples:\n"
