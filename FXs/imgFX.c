@@ -143,9 +143,16 @@ void CircuitBendingBeLike(unsigned char *framebuffer, int dimFB, int width) {
         framebuffer[i] = framebuffer[i] * framebuffer[i];
     }
 }
+
 void CircuitBending2(unsigned char *framebuffer, int dimFB, int width) {
-    for (int i = 0; i < dimFB - 200; i = i + 2) {
+    for (int i = 0; i < dimFB; i = i + 2) {
         if (framebuffer[24] == 0) {framebuffer[24] = 220;}
         framebuffer[i] = framebuffer[i] * 10;
     }
+}
+
+void RGBSplitter(unsigned char *framebuffer, int dimFB, int width) {
+
+    // da finire
+
 }

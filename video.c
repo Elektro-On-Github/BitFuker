@@ -119,6 +119,7 @@ int video(char *argv[]) {
     else if (strcmp(argv[3], "--UnstableColorz") == 0) {fx = UnstableColorz;}
     else if (strcmp(argv[3], "--CircuitBending") == 0) {fx = CircuitBendingBeLike;}
     else if (strcmp(argv[3], "--CircuitBending2") == 0) {fx = CircuitBending2;}
+    else if (strcmp(argv[3], "--RGBSplitter") == 0) {fx = RGBSplitter;}
     else {help(); return 0;}
 
     if (fx == NULL) {printf("fx pointer = NULL"); return 1;}

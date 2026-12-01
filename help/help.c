@@ -39,6 +39,7 @@ void help() {
         "  --UnstableColorz    Colori non stabili\n"
         "  --CircuitBending    Circuit Bending Be Like\n"
         "  --CircuitBending2   CirtcuitBending (Soft)\n"
+        "  --RGBSplitter       Separa canali RGB\n"
         "\n"
         "\n"
         "Examples:\n"

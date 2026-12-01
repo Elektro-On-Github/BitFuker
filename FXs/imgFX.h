@@ -18,5 +18,6 @@ void vline(unsigned char *framebuffer, int dimFB, int width);
 void UnstableColorz(unsigned char *framebuffer, int dimFB, int width);
 void CircuitBendingBeLike(unsigned char *framebuffer, int dimFB, int width);
 void CircuitBending2(unsigned char *framebuffer, int dimFB, int width);
+void RGBSplitter(unsigned char *framebuffer, int dimFB, int width);
 
 #endif
