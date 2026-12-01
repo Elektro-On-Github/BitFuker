@@ -122,3 +122,30 @@ void strange_burn(unsigned char *framebuffer, int dimFB, int width) {
         framebuffer[i+2] = framebuffer[i+3] + framebuffer[i+3];
     }
 }
+
+void vline(unsigned char *framebuffer, int dimFB, int width) {
+    int i;
+    for (i = 0; i < dimFB; i=i+8) {
+        framebuffer[i] = 0;
+        framebuffer[i+1] = 0;
+        framebuffer[i+2] = 0;
+    }
+}
+
+void UnstableColorz(unsigned char *framebuffer, int dimFB, int width) {
+    for (int i = 0; i < dimFB - 9; i = i + 1) {
+        framebuffer[i] = framebuffer[i] + framebuffer[i-i];
+    }
+}
+
+void CircuitBendingBeLike(unsigned char *framebuffer, int dimFB, int width) {
+    for (int i = 0; i < dimFB - 200; i = i + 1) {
+        framebuffer[i] = framebuffer[i] * framebuffer[i];
+    }
+}
+void CircuitBending2(unsigned char *framebuffer, int dimFB, int width) {
+    for (int i = 0; i < dimFB - 200; i = i + 2) {
+        if (framebuffer[24] == 0) {framebuffer[24] = 220;}
+        framebuffer[i] = framebuffer[i] * 10;
+    }
+}

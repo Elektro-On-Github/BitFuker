@@ -115,6 +115,10 @@ int video(char *argv[]) {
     else if (strcmp(argv[3], "--CRT-glitch") == 0) {fx = CRTglitch;}
     else if (strcmp(argv[3], "--nofx") == 0) {fx = nofx;}
     else if (strcmp(argv[3], "--strange-burn") == 0) {fx = strange_burn;}
+    else if (strcmp(argv[3], "--vline") == 0) {fx = vline;}
+    else if (strcmp(argv[3], "--UnstableColorz") == 0) {fx = UnstableColorz;}
+    else if (strcmp(argv[3], "--CircuitBending") == 0) {fx = CircuitBendingBeLike;}
+    else if (strcmp(argv[3], "--CircuitBending2") == 0) {fx = CircuitBending2;}
     else {help(); return 0;}
 
     if (fx == NULL) {printf("fx pointer = NULL"); return 1;}

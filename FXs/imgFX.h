@@ -14,5 +14,9 @@ void hugedistortion(unsigned char *framebuffer, int dimFB, int width);
 void CRTglitch(unsigned char *framebuffer, int dimFB, int width);
 void nofx(unsigned char *framebuffer, int dimFB, int width);
 void strange_burn(unsigned char *framebuffer, int dimFB, int width);
+void vline(unsigned char *framebuffer, int dimFB, int width);
+void UnstableColorz(unsigned char *framebuffer, int dimFB, int width);
+void CircuitBendingBeLike(unsigned char *framebuffer, int dimFB, int width);
+void CircuitBending2(unsigned char *framebuffer, int dimFB, int width);
 
 #endif
