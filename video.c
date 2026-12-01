@@ -114,7 +114,7 @@ int video(char *argv[]) {
     else if (strcmp(argv[3], "--huge-distortion") == 0) {fx = hugedistortion;}
     else if (strcmp(argv[3], "--CRT-glitch") == 0) {fx = CRTglitch;}
     else if (strcmp(argv[3], "--nofx") == 0) {fx = nofx;}
-    else if (strcmp(argv[3], "--underground-vhs") == 0) {fx = underground_vhs;}
+    else if (strcmp(argv[3], "--strange-burn") == 0) {fx = strange_burn;}
     else {help(); return 0;}
 
     if (fx == NULL) {printf("fx pointer = NULL"); return 1;}

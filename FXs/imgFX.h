@@ -13,6 +13,6 @@ void blacknoise(unsigned char *framebuffer, int dimFB, int width);
 void hugedistortion(unsigned char *framebuffer, int dimFB, int width);
 void CRTglitch(unsigned char *framebuffer, int dimFB, int width);
 void nofx(unsigned char *framebuffer, int dimFB, int width);
-void underground_vhs(unsigned char *framebuffer, int dimFB, int width);
+void strange_burn(unsigned char *framebuffer, int dimFB, int width);
 
 #endif

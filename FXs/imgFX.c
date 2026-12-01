@@ -115,7 +115,7 @@ void CRTglitch(unsigned char *framebuffer, int dimFB, int width) {
 // se non vuoi applicare effetti usala
 void nofx(unsigned char *framebuffer, int dimFB, int width) {}
 
-void underground_vhs(unsigned char *framebuffer, int dimFB, int width) {
+void strange_burn(unsigned char *framebuffer, int dimFB, int width) {
     int i;
     int kounter = 1;
     for (i = 0; i < (dimFB - (kounter + 1)); i=i+1) {
