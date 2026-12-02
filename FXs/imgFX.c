@@ -147,12 +147,25 @@ void CircuitBendingBeLike(unsigned char *framebuffer, int dimFB, int width) {
 void CircuitBending2(unsigned char *framebuffer, int dimFB, int width) {
     for (int i = 0; i < dimFB; i = i + 2) {
         if (framebuffer[24] == 0) {framebuffer[24] = 220;}
-        framebuffer[i] = framebuffer[i] * 10;
+        framebuffer[i] = framebuffer[i] * framebuffer[24];
     }
 }
 
-void RGBSplitter(unsigned char *framebuffer, int dimFB, int width) {
+void NextXor(unsigned char *framebuffer, int dimFB, int width) {
+    for (int i = 0; i < dimFB; i++) {
+        framebuffer[i] = framebuffer[i] ^ framebuffer[i+1];
+    }
+}
 
-    // da finire
+void NextXor2(unsigned char *framebuffer, int dimFB, int width) {
+    for (int i = 0; i < dimFB - 9; i = i + 1) {
+        framebuffer[i] = framebuffer[i] ^ framebuffer[i+2];
+    }
+}
 
+void CreepyDark(unsigned char *framebuffer, int dimFB, int width) {
+    for (int i = 0; i < dimFB; i = i + 1) {
+        if (framebuffer[i] < 150) {framebuffer[i] = 0;}
+        framebuffer[i] = framebuffer[i] + rand() % 10;
+    }
 }
