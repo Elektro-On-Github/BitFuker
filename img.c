@@ -37,20 +37,34 @@ int img(char *argv[]) {
     //printf("%d\n", dimFB);
     //printf("%d", width);
 
+    void (*fx)(unsigned char *framebuffer, int dimFB, int width) = NULL;
+
     //param
-    if (strcmp(argv[3], "--horizontal-line") == 0) {hline(framebuffer, dimFB, width);}
-    else if (strcmp(argv[3], "--xor") == 0) {xorfx(framebuffer, dimFB, width);}
-    else if (strcmp(argv[3], "--saturate") == 0) {saturate(framebuffer, dimFB, width);}
-    else if (strcmp(argv[3], "--bug") == 0) {bug(framebuffer, dimFB, width);}
-    else if (strcmp(argv[3], "--nintendo-3ds") == 0) {nintendo3ds_fx(framebuffer, dimFB, width);}
-    else if (strcmp(argv[3], "--soft-ghost") == 0) {soft_ghostfx(framebuffer, dimFB, width);}
-    else if (strcmp(argv[3], "--hard-ghost") == 0) {hard_ghostfx(framebuffer, dimFB, width);}
-    else if (strcmp(argv[3], "--granuly") == 0) {granuly(framebuffer, dimFB, width);}
-    else if (strcmp(argv[3], "--blacknoise") == 0) {blacknoise(framebuffer, dimFB, width);}
-    else if (strcmp(argv[3], "--huge-distortion") == 0) {hugedistortion(framebuffer, dimFB, width);}
-    else if (strcmp(argv[3], "--CRT-glitch") == 0) {CRTglitch(framebuffer, dimFB, width);}
-    else if (strcmp(argv[3], "--nofx") == 0) {nofx(framebuffer, dimFB, width);}
+    if (strcmp(argv[3], "--horizontal-line") == 0) {fx = hline;}
+    else if (strcmp(argv[3], "--xor") == 0) {fx = xorfx;}
+    else if (strcmp(argv[3], "--saturate") == 0) {fx = saturate;}
+    else if (strcmp(argv[3], "--bug") == 0) {fx = bug;}
+    else if (strcmp(argv[3], "--nintendo-3ds") == 0) {fx = nintendo3ds_fx;}
+    else if (strcmp(argv[3], "--soft-ghost") == 0) {fx = soft_ghostfx;}
+    else if (strcmp(argv[3], "--hard-ghost") == 0) {fx = hard_ghostfx;}
+    else if (strcmp(argv[3], "--granuly") == 0) {fx = granuly;}
+    else if (strcmp(argv[3], "--blacknoise") == 0) {fx = blacknoise;}
+    else if (strcmp(argv[3], "--huge-distortion") == 0) {fx = hugedistortion;}
+    else if (strcmp(argv[3], "--CRT-glitch") == 0) {fx = CRTglitch;}
+    else if (strcmp(argv[3], "--nofx") == 0) {fx = nofx;}
+    else if (strcmp(argv[3], "--strange-burn") == 0) {fx = strange_burn;}
+    else if (strcmp(argv[3], "--vline") == 0) {fx = vline;}
+    else if (strcmp(argv[3], "--UnstableColorz") == 0) {fx = UnstableColorz;}
+    else if (strcmp(argv[3], "--CircuitBending") == 0) {fx = CircuitBendingBeLike;}
+    else if (strcmp(argv[3], "--CircuitBending2") == 0) {fx = CircuitBending2;}
+    else if (strcmp(argv[3], "--NextXor") == 0) {fx = NextXor;}
+    else if (strcmp(argv[3], "--NextXor2") == 0) {fx = NextXor2;}
+    else if (strcmp(argv[3], "--CreepyDark") == 0) {fx = CreepyDark;}
     else {help(); return 0;}
+
+    if (fx == NULL) {printf("fx pointer = NULL"); return 1;}
+
+    fx(framebuffer, dimFB, width);
 
     if (argv[4] == NULL) {SDLimg(framebuffer, height, width); return 0;}
     if (argv[5] == NULL) {argv[5] = "output.png";}
