@@ -111,9 +111,12 @@ void CRTglitch(unsigned char *framebuffer, int dimFB, int width) {
     }
 }
 
+
 // questa func non fa un cazzo.
 // se non vuoi applicare effetti usala
-void nofx(unsigned char *framebuffer, int dimFB, int width) {}
+void nofx(unsigned char *framebuffer, int dimFB, int width) {
+    // UN CAZZO DI NIENTE
+}
 
 void strange_burn(unsigned char *framebuffer, int dimFB, int width) {
     int i;
@@ -134,7 +137,7 @@ void vline(unsigned char *framebuffer, int dimFB, int width) {
 
 void UnstableColorz(unsigned char *framebuffer, int dimFB, int width) {
     for (int i = 0; i < dimFB - 9; i = i + 1) {
-        framebuffer[i] = framebuffer[i] + framebuffer[i-i];
+        framebuffer[i] = framebuffer[i] + 250;
     }
 }
 
@@ -167,5 +170,11 @@ void CreepyDark(unsigned char *framebuffer, int dimFB, int width) {
     for (int i = 0; i < dimFB; i = i + 1) {
         if (framebuffer[i] < 150) {framebuffer[i] = 0;}
         framebuffer[i] = framebuffer[i] + rand() % 10;
+    }
+}
+
+void ReverzeBuffer(unsigned char *framebuffer, int dimFB, int width) {
+    for (int i = 0; i < dimFB - 9; i = i + 1) {
+        framebuffer[i] = framebuffer[i] + framebuffer[dimFB-i];
     }
 }
