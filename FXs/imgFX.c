@@ -178,3 +178,27 @@ void ReverzeBuffer(unsigned char *framebuffer, int dimFB, int width) {
         framebuffer[i] = framebuffer[i] + framebuffer[dimFB-i];
     }
 }
+
+void EveryFXs(unsigned char *framebuffer, int dimFB, int width) {
+    hline(framebuffer, dimFB, width);
+    //xorfx(framebuffer, dimFB, width);
+    //saturate(framebuffer, dimFB, width);
+    bug(framebuffer, dimFB, width);
+    //nintendo3ds_fx(framebuffer, dimFB, width);
+    //soft_ghostfx(framebuffer, dimFB, width);
+    hard_ghostfx(framebuffer, dimFB, width);
+    //granuly(framebuffer, dimFB, width);
+    //blacknoise(framebuffer, dimFB, width);
+    //hugedistortion(framebuffer, dimFB, width);
+    CRTglitch(framebuffer, dimFB, width);
+    //nofx(framebuffer, dimFB, width);
+    strange_burn(framebuffer, dimFB, width);
+    vline(framebuffer, dimFB, width);
+    //UnstableColorz(framebuffer, dimFB, width);
+    //CircuitBendingBeLike(framebuffer, dimFB, width);
+    //CircuitBending2(framebuffer, dimFB, width);
+    //NextXor(framebuffer, dimFB, width);
+    //NextXor2(framebuffer, dimFB, width);
+    CreepyDark(framebuffer, dimFB, width);
+    //ReverzeBuffer(framebuffer, dimFB, width);
+}
