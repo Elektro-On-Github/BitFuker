@@ -21,5 +21,6 @@ void CircuitBending2(unsigned char *framebuffer, int dimFB, int width);
 void NextXor(unsigned char *framebuffer, int dimFB, int width);
 void NextXor2(unsigned char *framebuffer, int dimFB, int width);
 void CreepyDark(unsigned char *framebuffer, int dimFB, int width);
+void ReverzeBuffer(unsigned char *framebuffer, int dimFB, int width);
 
 #endif

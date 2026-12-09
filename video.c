@@ -122,6 +122,7 @@ int video(char *argv[]) {
     else if (strcmp(argv[3], "--NextXor") == 0) {fx = NextXor;}
     else if (strcmp(argv[3], "--NextXor2") == 0) {fx = NextXor2;}
     else if (strcmp(argv[3], "--CreepyDark") == 0) {fx = CreepyDark;}
+    else if (strcmp(argv[3], "--ReverzeBuffer") == 0) {fx = ReverzeBuffer;}
     else {help(); return 0;}
 
     if (fx == NULL) {printf("fx pointer = NULL"); return 1;}
