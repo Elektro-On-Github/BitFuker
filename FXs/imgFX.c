@@ -28,7 +28,7 @@ void xorfx(unsigned char *framebuffer, int dimFB, int width) {
 void saturate(unsigned char *framebuffer, int dimFB, int width) {
     int i;
     for (i = 0; i < dimFB; i++) {
-        if (framebuffer[i] * 5 > 255) {framebuffer[i] = 255;} // se supera il 255 con la molt * 5 moltiplica per 2
+        if (framebuffer[i] * 2 > 255) {framebuffer[i] = 255;} // se supera il 255 con la molt * 5 moltiplica per 2
         else {framebuffer[i] = framebuffer[i] * 2;}
     }
 }
