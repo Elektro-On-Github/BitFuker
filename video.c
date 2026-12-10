@@ -123,7 +123,8 @@ int video(char *argv[]) {
     else if (strcmp(argv[3], "--NextXor2") == 0) {fx = NextXor2;}
     else if (strcmp(argv[3], "--CreepyDark") == 0) {fx = CreepyDark;}
     else if (strcmp(argv[3], "--ReverzeBuffer") == 0) {fx = ReverzeBuffer;}
-    else if (strcmp(argv[3], "--EveryFXs") == 0) {fx = EveryFXs;}
+    else if (strcmp(argv[3], "--AnalogMixVHS") == 0) {fx = AnalogMixVHS;}
+    else if (strcmp(argv[3], "--AnalogMix90") == 0) {fx = AnalogMix90;}
     else {help(); return 0;}
 
     if (fx == NULL) {printf("fx pointer = NULL"); return 1;}
