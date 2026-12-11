@@ -24,5 +24,6 @@ void CreepyDark(unsigned char *framebuffer, int dimFB, int width);
 void ReverzeBuffer(unsigned char *framebuffer, int dimFB, int width);
 void AnalogMixVHS(unsigned char *framebuffer, int dimFB, int width);
 void AnalogDarkCRT(unsigned char *framebuffer, int dimFB, int width);
+void AnalogStrangeStuff(unsigned char *framebuffer, int dimFB, int width);
 
 #endif

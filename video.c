@@ -125,6 +125,7 @@ int video(char *argv[]) {
     else if (strcmp(argv[3], "--ReverzeBuffer") == 0) {fx = ReverzeBuffer;}
     else if (strcmp(argv[3], "--AnalogMixVHS") == 0) {fx = AnalogMixVHS;}
     else if (strcmp(argv[3], "--AnalogDarkCRT") == 0) {fx = AnalogDarkCRT;}
+    else if (strcmp(argv[3], "--AnalogStrangeStuff") == 0) {fx = AnalogStrangeStuff;}
     else {help(); return 0;}
 
     if (fx == NULL) {printf("fx pointer = NULL"); return 1;}
