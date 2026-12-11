@@ -23,6 +23,6 @@ void NextXor2(unsigned char *framebuffer, int dimFB, int width);
 void CreepyDark(unsigned char *framebuffer, int dimFB, int width);
 void ReverzeBuffer(unsigned char *framebuffer, int dimFB, int width);
 void AnalogMixVHS(unsigned char *framebuffer, int dimFB, int width);
-void AnalogMix90(unsigned char *framebuffer, int dimFB, int width);
+void AnalogDarkCRT(unsigned char *framebuffer, int dimFB, int width);
 
 #endif

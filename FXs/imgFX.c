@@ -203,7 +203,7 @@ void AnalogMixVHS(unsigned char *framebuffer, int dimFB, int width) {
     //ReverzeBuffer(framebuffer, dimFB, width);
 }
 
-void AnalogMix90(unsigned char *framebuffer, int dimFB, int width) {
+void AnalogDarkCRT(unsigned char *framebuffer, int dimFB, int width) {
     hline(framebuffer, dimFB, width);
     //xorfx(framebuffer, dimFB, width);
     //saturate(framebuffer, dimFB, width);
