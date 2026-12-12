@@ -2,6 +2,7 @@
 #include <stdint.h>
 #include <math.h>
 
+// parallelizzare tutti gli effetti sostituendo fb_src con fb_dest solo quando serve
 void hline(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width) {
     int height = dimFB / (width * 3);
 

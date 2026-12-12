@@ -143,7 +143,7 @@ int video(char *argv[]) {
 
         fx(fb_src, fb_dest, dimFB, width);
 
-        if (fwrite(fb_src, 1, dimFB, player) != dimFB) {break;}
+        if (fwrite(fb_dest, 1, dimFB, player) != dimFB) {break;}
     }
 
     // chiude tutto
