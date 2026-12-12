@@ -27,17 +27,19 @@ int img(char *argv[]) {
     // framebuffer è un pointer che contiene l'indirizzo di mem di inizio degli unsigned_char di 8 bit fino a 255 in dec
     // &width e &height sono dei refer alle variabili.
     // stbi_load("roba.png", address_of_width, address_of_height, numero_canali_esistenti, canali_in_out); usage:
-    unsigned char *framebuffer = stbi_load(IMGPath, &width, &height, NULL, 3);
-    
+    unsigned char *fb_src = stbi_load(IMGPath, &width, &height, NULL, 3);
+    unsigned char *fb_dest = malloc(width * height * 3);
+
     //piccolo check al framebuffer per vedere se e' un pointer null
-    if (!framebuffer) {return 1;}
+    if (!fb_src) {return 1;}
+    if (!fb_dest) {return 1;}
 
     //calcolo dimensione del framebuffer
     int dimFB = width * height * 3;
     //printf("%d\n", dimFB);
     //printf("%d", width);
 
-    void (*fx)(unsigned char *framebuffer, int dimFB, int width) = NULL;
+    void (*fx)(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width) = NULL;
 
     //param
     if (strcmp(argv[3], "--horizontal-line") == 0) {fx = hline;}
@@ -66,11 +68,11 @@ int img(char *argv[]) {
     else {help(); return 0;}
     if (fx == NULL) {printf("fx pointer = NULL"); return 1;}
 
-    fx(framebuffer, dimFB, width);
+    fx(fb_src, fb_dest, dimFB, width);
 
-    if (argv[4] == NULL) {SDLimg(framebuffer, height, width); return 0;}
+    if (argv[4] == NULL) {SDLimg(fb_src, height, width); return 0;}
     if (argv[5] == NULL) {argv[5] = "output.png";}
-    if (strcmp(argv[4], "--out") == 0) {stbi_write_png(argv[5], width, height, 3, framebuffer, width * 3); SDLimg(framebuffer, height, width);}
+    if (strcmp(argv[4], "--out") == 0) {stbi_write_png(argv[5], width, height, 3, fb_src, width * 3); SDLimg(fb_src, height, width);}
 
     // qui c'e' un problemino.
     // se l'utente inserisce un path inesistente il programma lo accetta lo stesso

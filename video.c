@@ -69,23 +69,29 @@ int video(char *argv[]) {
     printf("MB per second: %.1f\n", MBpersecond);
     printf("OUTPUT: %dx%d @ %.3f FPS\n", out_width, out_height, out_fps);
     
-    // Framebuffer RGB24 con i param di out custom
+    // fb_src RGB24 con i param di out custom
     // size_t si usa per le dimensioni
     size_t dimFB = (size_t)out_width * out_height * 3;
 
     //alloca byte per quanti sono i byte su dimFB
-    unsigned char *framebuffer = malloc(dimFB);
+    //Ho deciso di cambiare un po' la logica...
+    //adesso ci sono 2 framebuffer di dimensioni uguali, un framebuffer di sorgente (contiene l'RGB24 pulito)
+    //e un framebuffer di destinazione che contiene l'RGB24 della sorgente + l'effetto applicato.
+    //Tutto cio' per fare parallelismo CPU/GPU senza fare collisioni di scrittura
+    unsigned char *fb_src = malloc(dimFB);
+    unsigned char *fb_dest = malloc(dimFB);
 
     // cosa potrebbe mai andare storto!?
     // la ram potrebbe finire oppure dimFB e' enorme
-    if (!framebuffer) {return 1;}
+    if (!fb_src) {return 1;}
+    if (!fb_dest) {return 1;}
 
     // ffmpeg: fa decode con param custom
     snprintf(command, sizeof(command), "ffmpeg -v error -threads 0 -hwaccel auto -i \"%s\" -an -vf \"scale=%d:%d,fps=%.2f\" -f rawvideo -pix_fmt rgb24 pipe:1", input, out_width, out_height, out_fps);
     // apre come comando
     FILE *decoder = popen(command, "r");
-    // se decoder = NULL fanculo al framebuffer :)
-    if (!decoder) {free(framebuffer); return 1;}
+    // se decoder = NULL fanculo al fb_src :)
+    if (!decoder) {free(fb_src); return 1;}
 
     // ffplay: riproduzione della roba raw in rgb24 con i parametri custom di prima
     snprintf(command, sizeof(command), "ffplay -v error -f rawvideo -pixel_format rgb24 -video_size %dx%d -framerate %.2f pipe:0", out_width, out_height, out_fps);
@@ -93,14 +99,14 @@ int video(char *argv[]) {
     // apre comando con scrittura, apre una pipe in scrittura verso stdin di ffplay
     FILE *player = popen(command, "w");
 
-    // se player == NULL; killa ffmpeg; libera il framebuffer; e poi ret 1
+    // se player == NULL; killa ffmpeg; libera il fb_src; e poi ret 1
     if (!player) {
         pclose(decoder);
-        free(framebuffer);
+        free(fb_src);
         return 1;
     }
 
-    void (*fx)(unsigned char *framebuffer, int dimFB, int width) = NULL;
+    void (*fx)(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width) = NULL;
 
     if (strcmp(argv[3], "--horizontal-line") == 0) {fx = hline;}
     else if (strcmp(argv[3], "--xor") == 0) {fx = xorfx;}
@@ -131,19 +137,19 @@ int video(char *argv[]) {
 
     if (fx == NULL) {printf("fx pointer = NULL"); return 1;}
     // applica fx frame per frame
-    // fread legge i byte della pipe di ffmpeg e li copia dentro il framebuffer
+    // fread legge i byte della pipe di ffmpeg e li copia dentro il fb_src
     // fread(destinazione, dimensione_elemento, numero_elementi, sorgente)
-    while (fread(framebuffer, 1, dimFB, decoder) == dimFB) {
+    while (fread(fb_src, 1, dimFB, decoder) == dimFB) {
 
-        fx(framebuffer, dimFB, width);
+        fx(fb_src, fb_dest, dimFB, width);
 
-        if (fwrite(framebuffer, 1, dimFB, player) != dimFB) {break;}
+        if (fwrite(fb_src, 1, dimFB, player) != dimFB) {break;}
     }
 
     // chiude tutto
     pclose(player);
     pclose(decoder);
-    free(framebuffer);
+    free(fb_src);
 
     return 0;
 }
