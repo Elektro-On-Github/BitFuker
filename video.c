@@ -150,6 +150,7 @@ int video(char *argv[]) {
     pclose(player);
     pclose(decoder);
     free(fb_src);
+    free(fb_dest);
 
     return 0;
 }
