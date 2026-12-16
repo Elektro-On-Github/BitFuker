@@ -124,13 +124,6 @@ void CRTglitch(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int wid
     }
 }
 
-
-// questa func non fa un cazzo.
-// se non vuoi applicare effetti usala
-void nofx(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width) {
-    // UN CAZZO DI NIENTE
-}
-
 void strange_burn(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width) {
     int i;
     int kounter = 1;

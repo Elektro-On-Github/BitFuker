@@ -107,6 +107,15 @@ int video(char *argv[]) {
     }
 
     void (*fx)(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width) = NULL;
+    
+    //valore nofx
+    int disabledfxs = 0;
+    
+    //check fondamentare per il nofx
+    if (strcmp(argv[3], "--nofx") == 0) {
+        disabledfxs = 1;
+        fb_dest = fb_src;
+    }
 
     if (strcmp(argv[3], "--horizontal-line") == 0) {fx = hline;}
     else if (strcmp(argv[3], "--xor") == 0) {fx = xorfx;}
@@ -118,7 +127,6 @@ int video(char *argv[]) {
     else if (strcmp(argv[3], "--blacknoise") == 0) {fx = blacknoise;}
     else if (strcmp(argv[3], "--huge-distortion") == 0) {fx = hugedistortion;}
     else if (strcmp(argv[3], "--CRT-glitch") == 0) {fx = CRTglitch;}
-    else if (strcmp(argv[3], "--nofx") == 0) {fx = nofx;}
     else if (strcmp(argv[3], "--strange-burn") == 0) {fx = strange_burn;}
     else if (strcmp(argv[3], "--vline") == 0) {fx = vline;}
     else if (strcmp(argv[3], "--UnstableColorz") == 0) {fx = UnstableColorz;}
@@ -130,15 +138,17 @@ int video(char *argv[]) {
     else if (strcmp(argv[3], "--ReverzeBuffer") == 0) {fx = ReverzeBuffer;}
     else if (strcmp(argv[3], "--RBGhosting") == 0) {fx = RedAndBlue;}
     else if (strcmp(argv[3], "--YBGhosting") == 0) {fx = YellowAndBlue;}
-    else {help(); return 0;}
+    else if (disabledfxs == 0) {help();return 0;}
 
-    if (fx == NULL) {printf("fx pointer = NULL"); return 1;}
+    //if (fx == NULL) {printf("fx pointer = NULL"); return 1;}
     // applica fx frame per frame
     // fread legge i byte della pipe di ffmpeg e li copia dentro il fb_src
     // fread(destinazione, dimensione_elemento, numero_elementi, sorgente)
     while (fread(fb_src, 1, dimFB, decoder) == dimFB) {
 
-        fx(fb_src, fb_dest, dimFB, width);
+        if (disabledfxs == 0) {
+            fx(fb_src, fb_dest, dimFB, width);
+        }
 
         if (fwrite(fb_dest, 1, dimFB, player) != dimFB) {break;}
     }

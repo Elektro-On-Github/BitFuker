@@ -11,7 +11,6 @@ void granuly(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width
 void blacknoise(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
 void hugedistortion(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
 void CRTglitch(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
-void nofx(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
 void strange_burn(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
 void vline(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
 void UnstableColorz(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);

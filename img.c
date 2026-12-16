@@ -52,7 +52,6 @@ int img(char *argv[]) {
     else if (strcmp(argv[3], "--blacknoise") == 0) {fx = blacknoise;}
     else if (strcmp(argv[3], "--huge-distortion") == 0) {fx = hugedistortion;}
     else if (strcmp(argv[3], "--CRT-glitch") == 0) {fx = CRTglitch;}
-    else if (strcmp(argv[3], "--nofx") == 0) {fx = nofx;}
     else if (strcmp(argv[3], "--strange-burn") == 0) {fx = strange_burn;}
     else if (strcmp(argv[3], "--vline") == 0) {fx = vline;}
     else if (strcmp(argv[3], "--UnstableColorz") == 0) {fx = UnstableColorz;}
@@ -69,7 +68,7 @@ int img(char *argv[]) {
 
     fx(fb_src, fb_dest, dimFB, width);
 
-    if (argv[4] == NULL) {SDLimg(fb_src, height, width); return 0;}
+    if (argv[4] == NULL) {SDLimg(fb_dest, height, width); return 0;}
     if (argv[5] == NULL) {argv[5] = "output.png";}
     if (strcmp(argv[4], "--out") == 0) {stbi_write_png(argv[5], width, height, 3, fb_src, width * 3); SDLimg(fb_src, height, width);}
 
