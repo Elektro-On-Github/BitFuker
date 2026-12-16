@@ -3,10 +3,9 @@
 
 void hline(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
 void xorfx(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
-void saturate(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
+void burn(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
 void bug(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
 void nintendo3ds_fx(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
-void soft_ghostfx(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
 void hard_ghostfx(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
 void granuly(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
 void blacknoise(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
@@ -26,5 +25,8 @@ void AnalogMixVHS(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int 
 void AnalogDarkCRT(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
 void AnalogStrangeStuff(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
 void AnalogStrangeStuff2(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
+void YellowAndBlue(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
+void RedAndBlue(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
+
 
 #endif

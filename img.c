@@ -44,10 +44,9 @@ int img(char *argv[]) {
     //param
     if (strcmp(argv[3], "--horizontal-line") == 0) {fx = hline;}
     else if (strcmp(argv[3], "--xor") == 0) {fx = xorfx;}
-    else if (strcmp(argv[3], "--saturate") == 0) {fx = saturate;}
+    else if (strcmp(argv[3], "--burn") == 0) {fx = burn;}
     else if (strcmp(argv[3], "--bug") == 0) {fx = bug;}
     else if (strcmp(argv[3], "--nintendo-3ds") == 0) {fx = nintendo3ds_fx;}
-    else if (strcmp(argv[3], "--soft-ghost") == 0) {fx = soft_ghostfx;}
     else if (strcmp(argv[3], "--hard-ghost") == 0) {fx = hard_ghostfx;}
     else if (strcmp(argv[3], "--granuly") == 0) {fx = granuly;}
     else if (strcmp(argv[3], "--blacknoise") == 0) {fx = blacknoise;}
@@ -65,6 +64,10 @@ int img(char *argv[]) {
     else if (strcmp(argv[3], "--ReverzeBuffer") == 0) {fx = ReverzeBuffer;}
     else if (strcmp(argv[3], "--AnalogMixVHS") == 0) {fx = AnalogMixVHS;}
     else if (strcmp(argv[3], "--AnalogDarkCRT") == 0) {fx = AnalogDarkCRT;}
+    else if (strcmp(argv[3], "--AnalogStrangeStuff") == 0) {fx = AnalogStrangeStuff;}
+    else if (strcmp(argv[3], "--AnalogStrangeStuff2") == 0) {fx = AnalogStrangeStuff2;}
+    else if (strcmp(argv[3], "--RBGhosting") == 0) {fx = RedAndBlue;}
+    else if (strcmp(argv[3], "--YBGhosting") == 0) {fx = YellowAndBlue;}
     else {help(); return 0;}
     if (fx == NULL) {printf("fx pointer = NULL"); return 1;}
 
