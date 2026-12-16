@@ -21,10 +21,6 @@ void NextXor(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width
 void NextXor2(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
 void CreepyDark(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
 void ReverzeBuffer(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
-void AnalogMixVHS(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
-void AnalogDarkCRT(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
-void AnalogStrangeStuff(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
-void AnalogStrangeStuff2(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
 void YellowAndBlue(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
 void RedAndBlue(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
 

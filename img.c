@@ -62,10 +62,6 @@ int img(char *argv[]) {
     else if (strcmp(argv[3], "--NextXor2") == 0) {fx = NextXor2;}
     else if (strcmp(argv[3], "--CreepyDark") == 0) {fx = CreepyDark;}
     else if (strcmp(argv[3], "--ReverzeBuffer") == 0) {fx = ReverzeBuffer;}
-    else if (strcmp(argv[3], "--AnalogMixVHS") == 0) {fx = AnalogMixVHS;}
-    else if (strcmp(argv[3], "--AnalogDarkCRT") == 0) {fx = AnalogDarkCRT;}
-    else if (strcmp(argv[3], "--AnalogStrangeStuff") == 0) {fx = AnalogStrangeStuff;}
-    else if (strcmp(argv[3], "--AnalogStrangeStuff2") == 0) {fx = AnalogStrangeStuff2;}
     else if (strcmp(argv[3], "--RBGhosting") == 0) {fx = RedAndBlue;}
     else if (strcmp(argv[3], "--YBGhosting") == 0) {fx = YellowAndBlue;}
     else {help(); return 0;}
