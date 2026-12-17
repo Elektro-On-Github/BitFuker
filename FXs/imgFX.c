@@ -1,6 +1,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "../Utility/my_rnd.h"
+
 // parallelizzare tutti gli effetti sostituendo fb_src con fb_dest solo quando serve
 void hline(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width) {
     int height = dimFB / (width * 3);
@@ -8,14 +10,14 @@ void hline(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width) 
     memcpy(fb_dest, fb_src, dimFB);
 
     for (int n = 0; n < 30; n++) {
-        int y = rand() % height;
+        int y = my_rnd() % height;
 
         for (int x = 0; x < width; x++) {
             int pos = (y * width + x) * 3;
 
-            fb_dest[pos + 0] = rand() % 256;
-            fb_dest[pos + 1] = rand() % 256;
-            fb_dest[pos + 2] = rand() % 256;
+            fb_dest[pos + 0] = my_rnd() % 256;
+            fb_dest[pos + 1] = my_rnd() % 256;
+            fb_dest[pos + 2] = my_rnd() % 256;
         }
     }
 }
@@ -92,16 +94,16 @@ void hard_ghostfx(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int 
 
 void granuly(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width) {
     memcpy(fb_dest, fb_src, dimFB);
-    for (int i = 0; i < dimFB - 4; i = i + rand() % 46 + 1) {
-        fb_dest[i + 1] = rand() % 255;
-        fb_dest[i + 2] = rand() % 255;
-        fb_dest[i + 3] = rand() % 255;
+    for (int i = 0; i < dimFB - 4; i = i + my_rnd() % 46 + 1) {
+        fb_dest[i + 1] = my_rnd() % 255;
+        fb_dest[i + 2] = my_rnd() % 255;
+        fb_dest[i + 3] = my_rnd() % 255;
     }
 }
 
 void blacknoise(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width) {
     memcpy(fb_dest, fb_src, dimFB);
-    for (int i = 0; i < dimFB - 4; i = i + rand() % 12 + 1) {
+    for (int i = 0; i < dimFB - 4; i = i + my_rnd() % 12 + 1) {
         fb_dest[i + 1] = 0;
         fb_dest[i + 2] = 0;
         fb_dest[i + 3] = 0;
@@ -176,7 +178,7 @@ void NextXor2(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int widt
 void CreepyDark(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width) {
     for (int i = 0; i < dimFB; i = i + 1) {
         if (fb_src[i] < 150) {fb_dest[i] = 0; continue;}
-        fb_dest[i] = fb_src[i] + rand() % 10;
+        fb_dest[i] = fb_src[i] + my_rnd() % 10;
     }
 }
 

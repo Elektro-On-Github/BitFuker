@@ -23,7 +23,7 @@ LDLIBS += -lavformat -lavcodec -lavutil -lswscale
 SDL3_LIBRARY := $(SDL3_BUILD_DIR)/libSDL3.so
 SDL3_CONFIG_STAMP := $(SDL3_BUILD_DIR)/.configured
 
-SOURCES = main.c video.c img.c FXs/imgFX.c help/help.c SDLimg.c
+SOURCES = main.c video.c img.c FXs/imgFX.c help/help.c SDLimg.c Utility/my_rnd.c
 
 .PHONY: all clean
 
