@@ -38,9 +38,9 @@ void burn(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width) {
 }
 
 void bug(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width) {
-    int i, x;
+    int i;
     for (i = 0; i < dimFB; i++) {
-        x = i * 0.001;
+        int x = (i * 1) / 1000; // promemoria: modifca il divisore per effetti piu' fighi
         fb_dest[i] = fb_src[x] - fb_src[i];
     }
 }
@@ -48,21 +48,18 @@ void bug(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width) {
 
 void nintendo3ds_fx(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width) {
     memcpy(fb_dest, fb_src, dimFB);
-
     for (int i = 0; i < dimFB - 3; i = i + 2) {
         fb_dest[i] = fb_src[i + 18];
-        fb_dest[i] = fb_src[i];
-        fb_dest[i] = fb_src[i - 18];
     }
 }
 
+//da fixare
 void YellowAndBlue(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width) {
     memcpy(fb_dest, fb_src, dimFB);
 
     for (int i = 0; i < dimFB - 3; i = i + 3) {
         fb_dest[i] = fb_src[i + 30];
-        fb_dest[i] = fb_src[i];
-        fb_dest[i + 2] = fb_src[i + 2 - 30];
+        fb_dest[i+3] = fb_src[i];
     }
 }
 
@@ -71,24 +68,20 @@ void RedAndBlue(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int wi
 
     for (int i = 0; i < dimFB - 3; i = i + 3) {
         fb_dest[i] = fb_src[i + 30];
-        fb_dest[i] = fb_src[i];
-        fb_dest[i] = fb_src[i - 30];
     }
 }
 
-// da ottimizzare SUBITO
 void hard_ghostfx(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width) {
     memcpy(fb_dest, fb_src, dimFB);
-    for (int i = 0; i < dimFB - 200; i = i + 2) {
-        fb_dest[i + 3] = fb_src[i + 30];
-        fb_dest[i + 6] = fb_src[i + 60];
-        fb_dest[i + 8] = fb_src[i + 80];
-        fb_dest[i + 10] = fb_src[i + 100];
-        fb_dest[i + 12] = fb_src[i + 120];
-        fb_dest[i + 14] = fb_src[i + 140];
-        fb_dest[i + 16] = fb_src[i + 160];
-        fb_dest[i + 18] = fb_src[i + 180];
-        fb_dest[i + 20] = fb_src[i + 200];
+    for (int i = 0; i < dimFB - 3; i = i + 2) {
+        fb_dest[i] = fb_src[i + 30];
+    }
+}
+
+void soft_ghostfx(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width) {
+    memcpy(fb_dest, fb_src, dimFB);
+    for (int i = 0; i < dimFB - 3; i = i + 2) {
+        fb_dest[i] = fb_src[i + 12];
     }
 }
 
@@ -137,7 +130,7 @@ void strange_burn(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int 
 void vline(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width) {
     memcpy(fb_dest, fb_src, dimFB);
     int i;
-    for (i = 0; i < dimFB; i=i+8) {
+    for (i = 0; i < dimFB - 2; i=i+8) {
         fb_dest[i] = 0;
         fb_dest[i+1] = 0;
         fb_dest[i+2] = 0;
@@ -157,14 +150,13 @@ void CircuitBendingBeLike(unsigned char *fb_src, unsigned char *fb_dest, int dim
 }
 
 void CircuitBending2(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width) {
-    for (int i = 0; i < dimFB; i = i + 2) {
-        if (fb_src[24] == 0) {fb_src[24] = 255;}
-        fb_dest[i] = fb_src[i] * fb_src[24];
+    for (int i = 0; i < dimFB; i=i+1) {
+        fb_dest[i] = fb_src[i] * fb_src[dimFB - 1];
     }
 }
 
 void NextXor(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width) {
-    for (int i = 0; i < dimFB; i++) {
+    for (int i = 0; i < dimFB -1; i++) {
         fb_dest[i] = fb_src[i] ^ fb_src[i+1];
     }
 }
@@ -183,7 +175,7 @@ void CreepyDark(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int wi
 }
 
 void ReverzeBuffer(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width) {
-    for (int i = 0; i < dimFB - 9; i = i + 1) {
+    for (int i = 1; i < dimFB - 1; i = i + 1) {
         fb_dest[i] = fb_src[i] + fb_src[dimFB-i];
     }
 }

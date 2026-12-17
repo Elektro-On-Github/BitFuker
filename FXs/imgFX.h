@@ -22,6 +22,7 @@ void CreepyDark(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int wi
 void ReverzeBuffer(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
 void YellowAndBlue(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
 void RedAndBlue(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
+void soft_ghostfx(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width);
 
 
 #endif

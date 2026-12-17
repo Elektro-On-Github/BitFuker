@@ -138,6 +138,7 @@ int video(char *argv[]) {
     else if (strcmp(argv[3], "--ReverzeBuffer") == 0) {fx = ReverzeBuffer;}
     else if (strcmp(argv[3], "--RBGhosting") == 0) {fx = RedAndBlue;}
     else if (strcmp(argv[3], "--YBGhosting") == 0) {fx = YellowAndBlue;}
+    else if (strcmp(argv[3], "--soft-ghost") == 0) {fx = soft_ghostfx;}
     else if (disabledfxs == 0) {help();return 0;}
 
     //if (fx == NULL) {printf("fx pointer = NULL"); return 1;}
