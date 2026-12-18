@@ -10,6 +10,9 @@ CFLAGS ?= -O3 -Wall
 CFLAGS += -march=native -mtune=native -flto=auto
 CFLAGS += -std=c23
 
+#multithreading
+CFLAGS += -fopenmp
+
 #debug stuff
 #CFLAGS += -fopt-info-vec-optimized -fopt-info-vec-missed
 
