@@ -170,7 +170,7 @@ void CircuitBendingBeLike(unsigned char *fb_src, unsigned char *fb_dest, int dim
 void CircuitBending2(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width) {
     #pragma omp parallel for simd schedule(static)
     for (int i = 0; i < dimFB; i=i+1) {
-        fb_dest[i] = fb_src[i] * fb_src[dimFB - 1];
+        fb_dest[i] = fb_src[i] ^ fb_src[dimFB - 1];
     }
 }
 
