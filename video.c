@@ -109,11 +109,11 @@ int video(char *argv[]) {
     void (*fx)(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width) = NULL;
     
     //valore nofx
-    int disabledfxs = 0;
+    int use_no_fxs = 0;
     
     //check fondamentare per il nofx
     if (strcmp(argv[3], "--nofx") == 0) {
-        disabledfxs = 1;
+        use_no_fxs = 1;
         fb_dest = fb_src;
     }
 
@@ -139,7 +139,7 @@ int video(char *argv[]) {
     else if (strcmp(argv[3], "--RBGhosting") == 0) {fx = RedAndBlue;}
     else if (strcmp(argv[3], "--YBGhosting") == 0) {fx = YellowAndBlue;}
     else if (strcmp(argv[3], "--soft-ghost") == 0) {fx = soft_ghostfx;}
-    else if (disabledfxs == 0) {help();return 0;}
+    else if (use_no_fxs == 0) {help();return 0;}
 
     //if (fx == NULL) {printf("fx pointer = NULL"); return 1;}
     // applica fx frame per frame
@@ -147,7 +147,7 @@ int video(char *argv[]) {
     // fread(destinazione, dimensione_elemento, numero_elementi, sorgente)
     while (fread(fb_src, 1, dimFB, decoder) == dimFB) {
 
-        if (disabledfxs == 0) {
+        if (use_no_fxs == 0) {
             fx(fb_src, fb_dest, dimFB, width);
         }
 
@@ -157,8 +157,14 @@ int video(char *argv[]) {
     // chiude tutto
     pclose(player);
     pclose(decoder);
+
     free(fb_src);
-    free(fb_dest);
+
+    if (use_no_fxs == 0) {
+        free(fb_dest);
+    }
+    //free(fb_src);
+    //free(fb_dest);
 
     return 0;
 }
