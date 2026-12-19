@@ -162,7 +162,7 @@ void UnstableColorz(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, in
 
 void CircuitBendingBeLike(unsigned char *fb_src, unsigned char *fb_dest, int dimFB, int width) {
     #pragma omp parallel for simd schedule(static)
-    for (int i = 0; i < dimFB - 200; i = i + 1) {
+    for (int i = 0; i < dimFB; i = i + 1) {
         fb_dest[i] = fb_src[i] * fb_src[i];
     }
 }
